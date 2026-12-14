@@ -3879,6 +3879,7 @@ def service_detail(request, slug):
     service = get_object_or_404(
         PrivateService.objects.select_related(
             "category",
+            "estimate",
         ).prefetch_related(
             "cards",
         ),
@@ -3924,6 +3925,18 @@ def service_detail(request, slug):
             "items": card.items(),
         })
 
+    estimate_obj = getattr(service, "estimate", None)
+    estimate = {
+        "title": getattr(estimate_obj, "title", None) or "Get a Quick Estimate",
+        "property_label": "Property Size (m²)",
+        "bedrooms_label": getattr(estimate_obj, "bedrooms_label", None) or "Number of Bedrooms",
+        "cta_text": getattr(estimate_obj, "cta_text", None) or "Calculate Estimate",
+        "note": getattr(estimate_obj, "note", None) or "This is an estimate only. Final price may vary based on your service requirements.",
+        "property_options": getattr(estimate_obj, "property_options", None) or [],
+        "bedrooms_options": getattr(estimate_obj, "bedrooms_options", None) or [],
+    }
+    estimate["property_label"] = getattr(estimate_obj, "property_label", None) or "Property Size (m²)"
+
     eco = {
         "title": "Our Eco-Friendly Promise",
         "subtitle": (
@@ -3957,6 +3970,7 @@ def service_detail(request, slug):
         "intro_text": service.intro_text or "",
         "checklist_title": f"Complete {service.title} Checklist",
         "checklist_cards": checklist_cards,
+        "estimate": estimate,
         "eco": eco,
     }
     return render(request, "accounts/services/service_detail.html", context)

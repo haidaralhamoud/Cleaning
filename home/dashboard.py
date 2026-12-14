@@ -29,6 +29,7 @@ def get_dashboard_items() -> List[DashboardItem]:
         DashboardItem("private-categories", home_models.PrivateMainCategory, "Private Categories", "fa-solid fa-tags"),
         DashboardItem("private-services", home_models.PrivateService, "Private Services", "fa-solid fa-broom"),
         DashboardItem("service-cards", home_models.ServiceCard, "Service Cards", "fa-solid fa-layer-group"),
+        DashboardItem("service-estimates", home_models.ServiceEstimate, "Service Estimates", "fa-solid fa-calculator"),
         DashboardItem("service-room-options", home_models.ServiceRoomOption, "Service Room Options", "fa-solid fa-table-cells-large"),
         DashboardItem("private-addons", home_models.PrivateAddon, "Private Add-ons", "fa-solid fa-puzzle-piece"),
         DashboardItem("private-bookings", home_models.PrivateBooking, "Private Bookings", "fa-solid fa-house"),
